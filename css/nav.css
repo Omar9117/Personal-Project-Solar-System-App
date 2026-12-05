@@ -1,0 +1,103 @@
+/* Shared site header. Linked on every page, after the page's own CSS. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap');
+
+header.site-header {
+  position: relative;
+  z-index: 10;
+  width: min(1240px, calc(100% - 48px));
+  min-height: 82px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid rgba(148, 163, 220, .13);
+}
+
+.site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: #f5f7ff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.4px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.site-header .brand-logo {
+  display: block;
+  height: 65px;
+  width: auto;
+  object-fit: contain;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.site-header nav a.nav-link {
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #aeb8d5;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.site-header nav a.nav-link:hover,
+.site-header nav a.nav-link.active {
+  color: #f5f7ff;
+  background: rgba(103, 232, 249, .07);
+  border-color: rgba(103, 232, 249, .18);
+}
+
+/* Optional secondary row (in-page links on planet pages) */
+.page-subnav {
+  position: relative;
+  z-index: 10;
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 10px 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.page-subnav a {
+  padding: 6px 12px;
+  color: #aeb8d5;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.page-subnav a:hover { color: #67e8f9; }
+
+@media (max-width: 760px) {
+  header.site-header {
+    width: calc(100% - 30px);
+    min-height: 72px;
+    gap: 12px;
+  }
+  .site-header .brand { font-size: 12px; gap: 7px; }
+  .site-header nav { gap: 2px; }
+  .site-header nav a.nav-link { padding: 8px 9px; font-size: 12px; }
+}
+
+@media (max-width: 460px) {
+  .site-header .brand span { display: none; }
+}

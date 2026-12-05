@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mars | Solar System Explorer</title>
     <link rel="stylesheet" href="../css/planets.css">
+  <link rel="stylesheet" href="../css/nav.css">
 </head>
 
 <body>
@@ -14,18 +15,23 @@
     <div class="nebula nebula-one"></div>
     <div class="nebula nebula-two"></div>
 
-    <header>
-        <a href="../index.html" class="logo">SOLAR SYSTEM EXPLORER</a>
+    <header class="site-header">
+    <a href="../index.html" class="brand">
+      <img src="../images/logo.png" alt="Solar System Explorer" class="brand-logo">
+      <span>Solar System Explorer</span>
+    </a>
 
-        <nav>
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="#overview">Overview</a></li>
-                <li><a href="#facts">Facts</a></li>
-                <li><a href="#structure">Structure</a></li>
-            </ul>
-        </nav>
-    </header>
+    <nav aria-label="Main">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="../about.html" class="nav-link">About</a>
+      <a href="../compare.html" class="nav-link">Compare</a>
+    </nav>
+  </header>
+  <nav class="page-subnav" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#facts">Facts</a>
+    <a href="#structure">Structure</a>
+  </nav>
 
     <main class="mars-page">
 

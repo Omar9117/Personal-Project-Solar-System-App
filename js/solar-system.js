@@ -16,6 +16,30 @@ const toggleOrbitsButton = document.getElementById('toggle-orbits');
 const resetViewButton = document.getElementById('reset-view');
 const closeTooltipButton = document.getElementById('tooltip-close');
 
+// ---------------------------------------------------------------------------
+// Texture images
+// Put your images in:  images/textures/
+// Each one should be a flat 2:1 "equirectangular" map (e.g. 2048 x 1024).
+// If you use .png or .webp instead of .jpg, change the file names below.
+// ---------------------------------------------------------------------------
+const TEXTURE_FOLDER = 'images/textures/';
+
+const textureFiles = {
+  sun: 'sun.jfif',
+  mercury: 'mercury.jfif',
+  venus: 'venus.jfif',
+  earth: 'earth.jfif',
+  mars: 'mars.jfif',
+  jupiter: 'jupiter.jfif',
+  saturn: 'saturn.jfif',
+  uranus: 'uranus.jfif',
+  neptune: 'neptune.jfif',
+  saturnRing: 'ring.jfif' // optional: thin horizontal strip with transparency
+};
+
+// Size of the text labels under each planet.
+const LABEL_FONT_SIZE = '0.6rem';
+
 const worlds = [
   {
     name: 'Mercury',
@@ -118,9 +142,40 @@ let selectedPlanet = null;
 
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
+const textureLoader = new THREE.TextureLoader();
 
 let pointerStart = null;
 
+// Loads a real image and applies it to a material's colour map.
+// If the file is missing, the material keeps its current look (fallback).
+function loadTexture(fileName, material, options = {}) {
+  textureLoader.load(
+    TEXTURE_FOLDER + fileName,
+    (texture) => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+      material.map = texture;
+
+      // Remove any colour tint so the image shows its true colours.
+      if (options.resetColor) {
+        material.color.set(0xffffff);
+      }
+
+      material.needsUpdate = true;
+    },
+    undefined,
+    () => {
+      console.warn(
+        `Texture "${TEXTURE_FOLDER + fileName}" could not be loaded. ` +
+        'Using the generated fallback instead.'
+      );
+    }
+  );
+}
+
+// Generated texture, used as a placeholder until the real image loads
+// (and as a fallback if the image file is missing).
 function createTexture(baseColor, type) {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
@@ -247,7 +302,7 @@ function addLabel(parent, text, x, y) {
   const element = document.createElement('div');
   element.className = 'planet-label';
   element.textContent = text;
-  element.style.fontSize = '0.6rem';
+  element.style.fontSize = LABEL_FONT_SIZE;
 
   const label = new CSS2DObject(element);
   label.position.set(x, y, 0);
@@ -273,6 +328,9 @@ function createSun() {
 
   scene.add(sun);
   clickableObjects.push(sun);
+
+  // Real Sun image (keeps the orange colour if the file is missing).
+  loadTexture(textureFiles.sun, material, { resetColor: true });
 
   const glowMaterial = new THREE.SpriteMaterial({
     map: createGlowTexture(),
@@ -340,18 +398,65 @@ function createOrbit(distance) {
   orbitLines.push(line);
 }
 
+function createSaturnRings(planet, world) {
+  const inner = world.radius * 1.35;
+  const outer = world.radius * 2.15;
+
+  const ringGeometry = new THREE.RingGeometry(inner, outer, 96);
+
+  // Remap UVs so a ring image runs outward from the planet.
+  const positions = ringGeometry.attributes.position;
+  const uvs = ringGeometry.attributes.uv;
+  const vertex = new THREE.Vector3();
+
+  for (let i = 0; i < positions.count; i++) {
+    vertex.fromBufferAttribute(positions, i);
+    uvs.setXY(i, (vertex.length() - inner) / (outer - inner), 1);
+  }
+
+  const ringMaterial = new THREE.MeshStandardMaterial({
+    color: 0xd8c39b,
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 0.8,
+    roughness: 0.95
+  });
+
+  const rings = new THREE.Mesh(ringGeometry, ringMaterial);
+  rings.rotation.x = -Math.PI / 2.4;
+  planet.add(rings);
+
+  // Optional ring image. If it is missing, the plain coloured ring stays.
+  textureLoader.load(
+    TEXTURE_FOLDER + textureFiles.saturnRing,
+    (texture) => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      ringMaterial.map = texture;
+      ringMaterial.color.set(0xffffff);
+      ringMaterial.opacity = 1;
+      ringMaterial.needsUpdate = true;
+    },
+    undefined,
+    () => {
+      // No ring image found: keep the plain ring.
+    }
+  );
+}
+
 function createPlanet(world) {
   const orbitGroup = new THREE.Group();
   scene.add(orbitGroup);
 
   const geometry = new THREE.SphereGeometry(world.radius, 48, 48);
-  const texture = createTexture(world.color, world.type);
 
+  // Start with the generated texture, then swap in the real image once loaded.
   const material = new THREE.MeshStandardMaterial({
-    map: texture,
+    map: createTexture(world.color, world.type),
     roughness: world.type === 'gas' ? 0.82 : 0.92,
     metalness: 0.02
   });
+
+  loadTexture(textureFiles[world.name.toLowerCase()], material);
 
   const planet = new THREE.Mesh(geometry, material);
   planet.position.x = world.distance;
@@ -381,23 +486,7 @@ function createPlanet(world) {
   addLabel(orbitGroup, world.name, world.distance, -labelOffset);
 
   if (world.rings) {
-    const ringGeometry = new THREE.RingGeometry(
-      world.radius * 1.35,
-      world.radius * 2.15,
-      96
-    );
-
-    const ringMaterial = new THREE.MeshStandardMaterial({
-      color: 0xd8c39b,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.8,
-      roughness: 0.95
-    });
-
-    const rings = new THREE.Mesh(ringGeometry, ringMaterial);
-    rings.rotation.x = -Math.PI / 2.4;
-    planet.add(rings);
+    createSaturnRings(planet, world);
   }
 
   createOrbit(world.distance);
