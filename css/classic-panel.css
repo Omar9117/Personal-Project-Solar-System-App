@@ -1,0 +1,8 @@
+/* Side panel for the 2D view. Reuses the 3D .planet-tooltip look. */
+.classic-panel { z-index: 30; }
+.classic-panel[hidden] { display: none; }
+.classic-planet.is-selected,
+.classic-sun a.is-selected img {
+  filter: drop-shadow(0 0 12px rgba(103, 232, 249, .9));
+}
+.classic-planet.is-selected { scale: 1.45; z-index: 10; }

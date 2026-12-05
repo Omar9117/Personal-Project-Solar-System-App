@@ -8,6 +8,7 @@
   <title>Solar System Explorer</title>
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/classic-panel.css">
   <script type="importmap">
     {
       "imports": {
@@ -16,6 +17,7 @@
     }
   </script>
   <script type="module" src="js/solar-system.js"></script>
+  <script src="js/classic-panel.js" defer></script>
 </head>
 
 <body>
@@ -191,6 +193,17 @@
   <span class="classic-planet-label">Neptune</span>
 </div>
 
+    <div class="planet-tooltip classic-panel" id="classic-panel" hidden>
+      <button class="tooltip-close" id="classic-panel-close"
+              type="button" aria-label="Close planet information">×</button>
+      <p class="eyebrow">CELESTIAL BODY</p>
+      <h3 id="classic-panel-name">Earth</h3>
+      <p id="classic-panel-description"></p>
+      <a id="classic-panel-link" href="planets/earth.html">
+        Explore this world <span>↗</span>
+      </a>
+    </div>
+
     <div class="classic-caption">
       <span class="classic-caption-dot"></span>
       ANIMATED ORBITAL VIEW
@@ -313,5 +326,6 @@
     </a>
     <p>A little closer to the universe, one world at a time.</p>
   </footer>
+    <script src="js/assistant.js" defer></script>
 </body>
 </html>

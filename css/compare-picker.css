@@ -378,3 +378,19 @@ tbody tr.duel-pick:hover { background: rgba(103, 232, 249, .1); }
     .row-top, .row-bars { gap: 8px; }
     .stage-vs { display: none; }
 }
+
+/* ---------- real planet images in head-to-head comparison ---------- */
+
+.disc-image {
+    display: block;
+    object-fit: contain;
+    max-width: 100%;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 15px rgba(120, 190, 255, 0.25));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.disc-image:hover {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 22px rgba(103, 232, 249, 0.4));
+}
