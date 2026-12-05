@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compare the Planets | Solar System Explorer</title>
     <link rel="stylesheet" href="css/compare.css">
+    <link rel="stylesheet" href="css/compare-picker.css">
   <link rel="stylesheet" href="css/nav.css">
 </head>
 
@@ -36,6 +37,44 @@
             </p>
         </section>
 
+        <section class="duel" data-duel aria-labelledby="duel-title">
+            <div class="duel-head">
+                <div>
+                    <h2 class="duel-title" id="duel-title">Head to head</h2>
+                    <p class="duel-sub">
+                        Pick any two worlds. Their facts line up side by side,
+                        and the circles below are drawn to true scale.
+                    </p>
+                </div>
+
+                <div class="duel-presets" data-presets role="group" aria-label="Quick pairings"></div>
+            </div>
+
+            <div class="duel-picker">
+                <label class="picker">
+                    <span class="picker-label">Planet A</span>
+                    <span class="select-wrap">
+                        <select class="planet-select" data-planet-a aria-label="First planet"></select>
+                    </span>
+                </label>
+
+                <button type="button" class="swap" data-swap aria-label="Swap the two planets">&#8646;</button>
+
+                <label class="picker">
+                    <span class="picker-label">Planet B</span>
+                    <span class="select-wrap">
+                        <select class="planet-select" data-planet-b aria-label="Second planet"></select>
+                    </span>
+                </label>
+            </div>
+
+            <div class="duel-stage" data-stage aria-hidden="true"></div>
+
+            <p class="stage-caption" data-caption aria-live="polite"></p>
+
+            <div class="duel-rows" data-rows></div>
+        </section>
+
         <section class="table-panel" aria-labelledby="table-title">
             <h2 class="table-heading" id="table-title">
                 Planetary Data
@@ -63,7 +102,7 @@
                     </thead>
 
                     <tbody>
-                        <tr>
+                        <tr data-planet="mercury">
                             <th scope="row">
                                 <span class="planet-name">
                                     <span class="planet-dot"></span>
@@ -78,7 +117,7 @@
                             <td>Rocky</td>
                         </tr>
 
-                        <tr>
+                        <tr data-planet="venus">
                             <th scope="row">
                                 <span class="planet-name">
                                     <span class="planet-dot"></span>
@@ -93,7 +132,7 @@
                             <td>Rocky</td>
                         </tr>
 
-                        <tr>
+                        <tr data-planet="earth">
                             <th scope="row">
                                 <span class="planet-name">
                                     <span class="planet-dot"></span>
@@ -108,7 +147,7 @@
                             <td>Rocky</td>
                         </tr>
 
-                        <tr>
+                        <tr data-planet="mars">
                             <th scope="row">
                                 <span class="planet-name">
                                     <span class="planet-dot"></span>
@@ -123,7 +162,7 @@
                             <td>Rocky</td>
                         </tr>
 
-                        <tr>
+                        <tr data-planet="jupiter">
                             <th scope="row">
                                 <span class="planet-name">
                                     <span class="planet-dot"></span>
@@ -138,7 +177,7 @@
                             <td>Gas giant</td>
                         </tr>
 
-                        <tr>
+                        <tr data-planet="saturn">
                             <th scope="row">
                                 <span class="planet-name">
                                     <span class="planet-dot"></span>
@@ -153,7 +192,7 @@
                             <td>Gas giant</td>
                         </tr>
 
-                        <tr>
+                        <tr data-planet="uranus">
                             <th scope="row">
                                 <span class="planet-name">
                                     <span class="planet-dot"></span>
@@ -168,7 +207,7 @@
                             <td>Ice giant</td>
                         </tr>
 
-                        <tr>
+                        <tr data-planet="neptune">
                             <th scope="row">
                                 <span class="planet-name">
                                     <span class="planet-dot"></span>
@@ -189,7 +228,7 @@
 
         <figure class="image-panel">
             <img
-                src="images/compare.jfif"
+                src="images/compare.jpeg"
                 alt="Visual comparison of the planets in our Solar System"
                 loading="lazy"
             >
@@ -203,5 +242,6 @@
         <strong>Solar System Explorer</strong>
         <p>Explore the planets and discover our place in the universe.</p>
     </footer>
+    <script src="js/compare-picker.js" defer></script>
 </body>
 </html>
