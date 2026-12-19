@@ -10,7 +10,14 @@
   <link rel="stylesheet" href="css/nav.css">
 </head>
 
-<body>
+<body data-audio="audio/home.mp3">
+  <div class="audio-control" id="audio-control">
+    <button class="audio-btn" id="audio-mute" aria-label="Mute audio">🔊</button>
+    <div class="volume-wrap">
+      <input type="range" id="audio-volume" min="0" max="1" step="0.05" value="0.6" aria-label="Volume">
+    </div>
+  </div>
+
     <header class="site-header">
     <a href="index.html" class="brand">
       <img src="images/logo.png" alt="Solar System Explorer" class="brand-logo">
@@ -242,6 +249,7 @@
         <strong>Solar System Explorer</strong>
         <p>Explore the planets and discover our place in the universe.</p>
     </footer>
+    <script src="js/audio.js"></script>
     <script src="js/compare-picker.js" defer></script>
     <script src="js/assistant.js" defer></script>
 </body>

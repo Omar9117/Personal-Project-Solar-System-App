@@ -9,8 +9,13 @@
   <link rel="stylesheet" href="../css/nav.css">
 </head>
 
-<body>
-
+<body data-audio="../audio/uranus.mp3">
+  <div class="audio-control" id="audio-control">
+    <button class="audio-btn" id="audio-mute" aria-label="Mute audio">🔊</button>
+    <div class="volume-wrap">
+      <input type="range" id="audio-volume" min="0" max="1" step="0.05" value="0.6" aria-label="Volume">
+    </div>
+  </div>
     <div class="stars"></div>
     <div class="nebula nebula-one"></div>
     <div class="nebula nebula-two"></div>
@@ -430,6 +435,7 @@
         <a href="../index.html">Return to Solar System</a>
     </footer>
 
+    <script src="../js/audio.js"></script>
     <script src="../js/assistant.js" defer></script>
 </body>
 </html>
